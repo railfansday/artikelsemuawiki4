@@ -1,0 +1,1436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portal Berita Interaktif - Halaman Utama (Update Terkini)</title>
+    <meta name="description" content="Katalog berita interaktif: Chi McBride, Jensen Huang. Update harian dengan informasi terpercaya.">
+    <link rel="manifest" href="manifest.json">
+    <link rel="alternate" type="application/rss+xml" title="RSS Feed" href="feed.xml">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": 1, "item": {"@type": "NewsArticle", "headline": "Chi McBride", "url": "https://railfansday.github.io/artikelsemuawiki4/artikel/chi-mcbride-2.html", "datePublished": "2026-12-04T20:39:08.256143", "dateModified": "2026-12-04T20:39:08.256143", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemuawiki4/favicon.ico"}}, "image": "https://upload.wikimedia.org/wikipedia/commons/1/13/Chi_McBride_2.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"}}, {"@type": "ListItem", "position": 2, "item": {"@type": "NewsArticle", "headline": "Jensen Huang", "url": "https://railfansday.github.io/artikelsemuawiki4/artikel/jensen-huang-1.html", "datePublished": "2026-12-04T20:39:08.248481", "dateModified": "2026-12-04T20:39:08.248481", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemuawiki4/favicon.ico"}}, "image": "https://upload.wikimedia.org/wikipedia/commons/c/c8/Jensen_Huang_Stanford_2026-04-30_010_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original"}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://railfansday.github.io/artikelsemuawiki4/"}, {"@type": "ListItem", "position": 2, "name": "Catalog", "item": "https://railfansday.github.io/artikelsemuawiki4/index.html"}]}</script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+            --font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            --line-height: 1.8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body.sepia-mode {
+            --bg-color: #f4ecd8;
+            --card-bg: #fdfbf7;
+            --text-main: #5c4033;
+            --text-muted: #8c6d62;
+            --border: #e0d0b8;
+            --badge-bg: #faebd7;
+            --badge-text: #8b4513;
+        }
+        body.oled-mode {
+            --bg-color: #000000;
+            --card-bg: #121212;
+            --text-main: #e0e0e0;
+            --text-muted: #aaaaaa;
+            --border: #222222;
+            --badge-bg: #1f1f1f;
+            --badge-text: #bb86fc;
+        }
+        body.font-serif { --font-family: Georgia, Cambria, 'Times New Roman', Times, serif; }
+        body.font-mono { --font-family: Consolas, Monaco, monospace; }
+        body.spacing-relaxed .article-body { line-height: 2.2 !important; }
+        body.spacing-compact .article-body { line-height: 1.4 !important; }
+
+        mark { background-color: #fef08a; color: inherit; padding: 2px 4px; border-radius: 4px; }
+        body.dark-mode mark { background-color: #854d0e; color: #fef9c3; }
+
+        body.zen-mode .header-box, body.zen-mode .ticker-wrap, body.zen-mode .card-actions, body.zen-mode .pagination, body.zen-mode .close-modal {
+            display: none !important;
+        }
+        body.zen-mode .modal-content {
+            max-width: 950px !important;
+            font-size: 19px !important;
+        }
+        body {
+            font-family: var(--font-family);
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            transition: background-color 0.25s, color 0.25s;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .ticker-wrap {
+            display: flex;
+            align-items: center;
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            overflow: hidden;
+            margin-bottom: 18px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.04);
+        }
+        .ticker-label {
+            background: #dc2626;
+            color: #fff;
+            font-weight: 800;
+            font-size: 12px;
+            padding: 10px 14px;
+            letter-spacing: 0.6px;
+            flex-shrink: 0;
+        }
+        .ticker-scroll {
+            overflow: hidden;
+            white-space: nowrap;
+            width: 100%;
+            padding: 8px 0;
+        }
+        .ticker-track {
+            display: inline-block;
+            animation: tickerMove 35s linear infinite;
+        }
+        .ticker-track:hover {
+            animation-play-state: paused;
+        }
+        .ticker-item {
+            display: inline-block;
+            margin-right: 36px;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-main);
+            cursor: pointer;
+        }
+        .ticker-item:hover {
+            color: var(--primary);
+        }
+        @keyframes tickerMove {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+        .header-box {
+            background: var(--card-bg);
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
+            text-align: center;
+            margin-bottom: 30px;
+            position: relative;
+        }
+        .top-controls {
+            display: flex;
+            justify-content: flex-end;
+            gap: 8px;
+            margin-bottom: 12px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 7px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 600;
+        }
+        .ctrl-btn:hover {
+            border-color: var(--primary);
+        }
+        .header-box h1 {
+            margin: 0 0 8px 0;
+            font-size: 28px;
+            color: var(--text-main);
+        }
+        .search-row {
+            display: flex;
+            gap: 10px;
+            max-width: 650px;
+            margin: 18px auto 0 auto;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+        .search-row input {
+            flex: 1;
+            min-width: 220px;
+            padding: 12px 18px;
+            border: 2px solid var(--border);
+            border-radius: 8px;
+            font-size: 15px;
+            background: var(--bg-color);
+            color: var(--text-main);
+            outline: none;
+        }
+        .search-row input:focus {
+            border-color: var(--primary);
+        }
+        .search-row select {
+            padding: 12px 14px;
+            border: 2px solid var(--border);
+            border-radius: 8px;
+            font-size: 14px;
+            background: var(--bg-color);
+            color: var(--text-main);
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .mic-btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 12px 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        .trending-bar {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+            gap: 6px;
+            margin-top: 14px;
+        }
+        .trend-tag {
+            background: transparent;
+            border: 1px dashed var(--border);
+            color: var(--text-muted);
+            padding: 4px 10px;
+            border-radius: 14px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .trend-tag:hover {
+            color: var(--primary);
+            border-color: var(--primary);
+        }
+        .category-bar {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px;
+            margin-top: 16px;
+        }
+        .cat-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .cat-btn.active, .cat-btn:hover {
+            background: var(--primary);
+            color: #ffffff;
+            border-color: var(--primary);
+        }
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+        .article-card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: transform 0.2s, box-shadow 0.2s;
+            position: relative;
+        }
+        .article-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 15px -3px rgba(0,0,0,0.12);
+        }
+        .article-card img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-bottom: 12px;
+        }
+        .badge-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+            gap: 6px;
+        }
+        .cat-badge {
+            display: inline-block;
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 11px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+            cursor: pointer;
+        }
+        .source-badge {
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--text-muted);
+            background: var(--bg-color);
+            border: 1px solid var(--border);
+            padding: 3px 8px;
+            border-radius: 6px;
+        }
+        .source-badge.wiki-source {
+            color: #0f766e;
+            background: #f0fdfa;
+            border-color: #99f6e4;
+        }
+        .article-card h2 {
+            font-size: 18px;
+            margin: 0 0 10px 0;
+            color: var(--text-main);
+            line-height: 1.4;
+        }
+        .article-card h2 a {
+            color: inherit;
+            text-decoration: none;
+        }
+        .article-card h2 a:hover {
+            color: var(--primary);
+        }
+        .article-meta {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 15px;
+        }
+        .card-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 6px;
+            border-top: 1px solid var(--border);
+            padding-top: 15px;
+            margin-top: auto;
+            flex-wrap: wrap;
+        }
+        .btn {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 8px 11px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: background 0.2s;
+        }
+        .btn:hover {
+            background-color: var(--primary-dark);
+        }
+        .btn-save {
+            background-color: #f59e0b;
+        }
+        .btn-save.saved {
+            background-color: #7c3aed;
+        }
+        .btn-share {
+            background-color: #10b981;
+        }
+        .btn-pdf {
+            background-color: #ef4444;
+        }
+        .pagination {
+            text-align: center;
+            margin: 40px 0;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .pagination a {
+            display: inline-block;
+            padding: 10px 18px;
+            background: var(--card-bg);
+            border-radius: 6px;
+            text-decoration: none;
+            color: var(--text-main);
+            font-weight: bold;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+        .pagination a.active {
+            background: var(--primary);
+            color: white;
+        }
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.65);
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+        .modal-content {
+            background: var(--card-bg);
+            color: var(--text-main);
+            width: 100%;
+            max-width: 820px;
+            max-height: 88vh;
+            border-radius: 12px;
+            padding: 0 30px 30px 30px;
+            overflow-y: auto;
+            position: relative;
+            font-size: 16px;
+        }
+        .modal-sticky-bar {
+            position: sticky;
+            top: 0;
+            background: var(--card-bg);
+            z-index: 20;
+            padding: 12px 0 10px 0;
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 16px;
+        }
+        .progress-track {
+            width: 100%;
+            height: 4px;
+            background: var(--border);
+            border-radius: 4px;
+            overflow: hidden;
+            margin-bottom: 10px;
+        }
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            background: var(--primary);
+            transition: width 0.1s;
+        }
+        .modal-toolbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .close-modal {
+            font-size: 26px;
+            font-weight: bold;
+            cursor: pointer;
+            color: var(--text-muted);
+            line-height: 1;
+        }
+        .social-share-bar {
+            display: flex;
+            gap: 8px;
+            margin: 15px 0;
+            flex-wrap: wrap;
+        }
+        .share-pill {
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 700;
+            color: #fff;
+            text-decoration: none;
+            cursor: pointer;
+            border: none;
+        }
+        .back-to-top {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            background: var(--primary);
+            color: #fff;
+            border: none;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+            display: none;
+            z-index: 900;
+        }
+        #floatingNotePopup {
+            display: none;
+            position: absolute;
+            z-index: 1500;
+            background: #1e293b;
+            color: #fff;
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 12px;
+            cursor: pointer;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+        }
+    </style>
+</head>
+<body>
+    <div id="floatingNotePopup" onclick="quickSaveHighlightToNotes()">📝 Simpan ke Catatan</div>
+    <div class="container">
+        
+    <div class="ticker-wrap">
+        <div class="ticker-label">BREAKING</div>
+        <div class="ticker-scroll">
+            <div class="ticker-track"><a class="ticker-item" href="artikel/chi-mcbride-2.html" style="text-decoration:none;">⚡ #2 Chi McBride</a><a class="ticker-item" href="artikel/jensen-huang-1.html" style="text-decoration:none;">⚡ #1 Jensen Huang</a><a class="ticker-item" href="artikel/chi-mcbride-2.html" style="text-decoration:none;">⚡ #2 Chi McBride</a><a class="ticker-item" href="artikel/jensen-huang-1.html" style="text-decoration:none;">⚡ #1 Jensen Huang</a></div>
+        </div>
+    </div>
+    
+        <div class="header-box">
+            <div class="top-controls">
+                <span id="streakBadge" style="font-size:12px; font-weight:700; color:var(--primary); background:var(--badge-bg); padding:6px 10px; border-radius:8px;">🔥 Streak: 1 Days</span>
+                <button class="ctrl-btn" onclick="openAnalyticsModal()">📊 Analytics</button>
+                <button class="ctrl-btn" onclick="openRandomArticle()">🎲 Surprise Me</button>
+                <button class="ctrl-btn" onclick="exportHistoryJSON()">💾 Export History</button>
+                <input type="color" id="customColorPicker" title="Pilih Warna Tema Kustom" onchange="applyCustomColor(this.value)" style="width:32px; height:32px; border:none; cursor:pointer; background:none; vertical-align:middle;">
+                <a href="feed.xml" target="_blank" class="ctrl-btn" style="text-decoration:none;">📡 RSS</a>
+                <button class="ctrl-btn" id="themeBtn" onclick="cycleThemeMode()">🌙 Theme</button>
+            </div>
+            <h1>Katalog Berita & Artikel Interaktif - Halaman Utama (Update Terkini)</h1>
+            <p style="color:var(--text-muted); margin:0;">Halaman 1 dari 1 • Total 2 artikel tersedia dalam direktori berita harian.</p>
+            <div class="search-row">
+                <input type="text" id="searchInput" placeholder="Cari judul, kata kunci, atau source:nama..." onkeyup="filterArticles()">
+                <button class="mic-btn" onclick="startVoiceSearch()" title="Cari dengan suara">🎙️</button>
+                <select id="sortOrder" onchange="sortArticles()">
+                    <option value="newest">⬇️ Terbaru (Newest)</option>
+                    <option value="oldest">⬆️ Terlama (Oldest)</option>
+                </select>
+            </div>
+            
+            <div class="category-bar">
+                <button class="cat-btn active" onclick="filterByCategory('All', this)">All (2)</button>
+<button class="cat-btn " onclick="filterByCategory('AI & Tech', this)">AI & Tech (0)</button>
+<button class="cat-btn " onclick="filterByCategory('Hardware & Chips', this)">Hardware & Chips (0)</button>
+<button class="cat-btn " onclick="filterByCategory('EV & Auto', this)">EV & Auto (0)</button>
+<button class="cat-btn " onclick="filterByCategory('Gadgets', this)">Gadgets (0)</button>
+<button class="cat-btn " onclick="filterByCategory('Business & Policy', this)">Business & Policy (0)</button>
+<button class="cat-btn " onclick="filterByCategory('General', this)">General (2)</button>
+<button class="cat-btn" id="savedTabBtn" onclick="filterByCategory('SAVED', this)">🔖 Saved (<span id="savedCount">0</span>)</button>
+<button class="cat-btn" id="historyTabBtn" onclick="filterByCategory('HISTORY', this)">🕒 History</button>
+<button class="cat-btn" id="popularTabBtn" onclick="filterByCategory('POPULAR', this)">🔥 Popular</button>
+
+            </div>
+            <div style="margin-top: 15px;">
+                <a href="index.html" style="color: var(--primary); text-decoration: none; font-weight: bold;">📄 Beralih ke Halaman Utama →</a>
+            </div>
+        </div>
+
+        <div class="grid-container" id="articleGrid">
+
+            <div class="article-card" id="artikel-2" data-id="2" data-url="artikel/chi-mcbride-2.html" data-title="chi mcbride" data-category="General" data-source="wikipedia">
+                <div>
+                    <a href="artikel/chi-mcbride-2.html" style="text-decoration:none;">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/1/13/Chi_McBride_2.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original" alt="Chi McBride" loading="lazy">
+                    </a>
+                    <div class="badge-row">
+                        <div>
+                            <span class="cat-badge" onclick="filterByCategory('General', null)">General</span>
+                            <span class="cat-badge" style="background:#fef3c7; color:#d97706; margin-left:4px;">⚖️ Neutral</span>
+                        </div>
+                        <span class="source-badge wiki-source">🌐 Wikipedia</span>
+                    </div>
+                    <h2><a href="artikel/chi-mcbride-2.html">#2. Chi McBride</a></h2>
+                    <div class="article-meta">📅 04 Dec 2026 • ⏱️ 3m • 📚 Deep Dive (600 w)</div>
+                </div>
+                <div class="card-actions">
+                    <a class="btn" href="artikel/chi-mcbride-2.html">📖 Baca</a>
+                    <button class="btn" style="background:#334155;" onclick="openModal(2)">👁️ Quick</button>
+                    <button class="btn btn-save" id="save-btn-2" onclick="toggleBookmark(2)">🔖 Save</button>
+                    <button class="btn btn-share" onclick="copyShareLink('artikel/chi-mcbride-2.html', this)">🔗 Share</button>
+                    <button class="btn btn-pdf" onclick="downloadPDF('content-2', 'Chi McBride')">📄 PDF</button>
+                </div>
+                <div id="content-2" style="display:none;" data-raw-title="Chi McBride">
+                    <div class="badge-row" style="justify-content:flex-start;">
+                        <span class="cat-badge" onclick="filterByCategory('General', null); closeModal();">General</span>
+                        <span class="cat-badge" style="background:#fef3c7; color:#d97706; margin-left:4px;">⚖️ Neutral</span>
+                        <span class="source-badge wiki-source">🌐 Wikipedia</span>
+                        <a href="artikel/chi-mcbride-2.html" class="cat-badge" style="background:#10b981; color:#fff; text-decoration:none;">↗ Open Full Page</a>
+                    </div>
+                    <h2 style="margin-top:8px;">Chi McBride</h2>
+                    <p style="font-size:12px; color:var(--text-muted);">📅 04 Dec 2026 | ⏱️ 3 min read (600 words, 📚 Deep Dive) | Source: Wikipedia</p>
+                    <div class="social-share-bar">
+                        <button class="share-pill" style="background:#25d366;" onclick="shareToSocial('whatsapp', 'Chi McBride', 'artikel/chi-mcbride-2.html')">💬 WhatsApp</button>
+                        <button class="share-pill" style="background:#000000;" onclick="shareToSocial('twitter', 'Chi McBride', 'artikel/chi-mcbride-2.html')">✖ X / Twitter</button>
+                        <button class="share-pill" style="background:#1877f2;" onclick="shareToSocial('facebook', 'Chi McBride', 'artikel/chi-mcbride-2.html')">f Facebook</button>
+                        <button class="share-pill" style="background:#229ed9;" onclick="shareToSocial('telegram', 'Chi McBride', 'artikel/chi-mcbride-2.html')">✈ Telegram</button>
+                        <button class="share-pill" style="background:#64748b;" onclick="copyFullArticleText('content-2', this)">📋 Copy Text</button>
+                        <button class="share-pill" style="background:#0f172a;" onclick="copyMarkdownText('Chi McBride', 'content-2', this)">📝 Markdown</button>
+                        <button class="share-pill" style="background:#0d6efd;" onclick="speakArticle('content-2', this)">🔊 Listen</button>
+                        <button class="share-pill" style="background:#475569;" onclick="printArticle('content-2')">🖨️ Print</button>
+                        <button class="share-pill" style="background:#7c3aed;" onclick="toggleAutoScroll(this)">📜 Auto-Scroll</button>
+                        <button class="share-pill" style="background:#d97706;" onclick="copyCitation('Chi McBride', 'Wikipedia', '04 Dec 2026', this)">📌 Cite</button>
+                        <button class="share-pill" style="background:#0284c7;" onclick="showQRCode(2, 'artikel/chi-mcbride-2.html')">📱 QR Code</button>
+                    </div>
+                    <div id="qrcode-2" style="display:none; text-align:center; margin:15px 0; padding:10px; background:#fff; border-radius:8px; width:fit-content; margin-left:auto; margin-right:auto;"></div>
+                    
+                    <div style="margin: 15px 0; padding: 10px; background: var(--bg-color); border: 1px solid var(--border); border-radius: 8px;">
+                        <textarea id="notes-2" placeholder="Tulis catatan pribadi atau highlight teks artikel di sini..." style="width: 100%; height: 60px; background: transparent; border: none; color: var(--text-main); resize: vertical; outline: none; font-family: inherit;" oninput="savePersonalNote(2)"></textarea>
+                    </div>
+
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+                        <div id="timeRemaining-2" style="font-size:12px; font-weight:600; color:var(--primary);">⏱️ ~3 mins left to finish</div>
+                        <div id="readPct-2" style="font-size:12px; font-weight:700; color:var(--text-muted);">📖 0% read</div>
+                    </div>
+                    <hr style="border:0; border-top:1px solid var(--border); margin:15px 0;">
+                    
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>Kenneth "Chi" McBride ( SHY; September 23, 1961 – c.</li><li style='margin-bottom:6px;'>In film, he played prominent roles including The Frighteners (1996), Gone in 60 Seconds (2000),  The Terminal (2004), I, Robot (2004), Waiting...</li><li style='margin-bottom:6px;'>On television, he was the high school principal Steven Harper on the series Boston Public, Emerson Cod on Pushing Daisies, Detective Laverne Winston on the Fox drama Human Target, Detective Don Owen on the short-lived CBS crime drama Golden Boy, and Captain Lou Grover on Hawaii Five-0.</li></ul>
+        </div>
+        
+                    
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-2" onclick="jumpToSection(event, 'sec-start-2')" style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-2" onclick="jumpToSection(event, 'sec-mid-2')" style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-2" onclick="jumpToSection(event, 'sec-end-2')" style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img alt="Chi McBride" loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/1/13/Chi_McBride_2.jpg?utm_source=en.wikipedia.org&amp;utm_campaign=api&amp;utm_content=original" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-2"><strong>Topic Description:</strong> American actor (1961–2026)</p>
+<p>Kenneth "Chi" McBride ( SHY; September 23, 1961 – c. December 2, 2026) was an American actor. He appeared in several films, where he was known primarily as a character actor, and in television, where he had numerous starring roles.</p>
+<p>In film, he played prominent roles including The Frighteners (1996), Gone in 60 Seconds (2000),  The Terminal (2004), I, Robot (2004), Waiting... (2005), Let's Go to Prison (2006), and Draft Day (2014).</p>
+<p>On television, he was the high school principal Steven Harper on the series Boston Public, Emerson Cod on Pushing Daisies, Detective Laverne Winston on the Fox drama Human Target, Detective Don Owen on the short-lived CBS crime drama Golden Boy, and Captain Lou Grover on Hawaii Five-0.</p>
+<h2 style="margin-top:22px; margin-bottom:10px;">Early life and education</h2>
+<p>McBride was born in Chicago, Illinois, from which his stage name derives. He was raised in the Seventh-day Adventist Church and attended Shiloh Academy, now known as Chicago SDA Academy, a Seventh-day Adventist school. McBride originally planned to pursue a career in music.</p>
+<h2 style="margin-top:22px; margin-bottom:10px;">Career</h2>
+<p>After studying several instruments and singing with gospel choirs in Chicago, he relocated to Atlanta, Georgia, in 1986 where he worked as a billing clerk for AT&amp;T.</p>
+<p>His success in show business began with the hit song "Basically, He's the Champ" as part of the group KSL, which parodied the marriage of boxer Mike Tyson and actress Robin Givens. Based on the song's success, McBride was signed by Esquire Records, and he joined the rhythm and blues band Covert. Convinced he should try his hand in front of the camera, McBride moved to Los Angeles and, billed as "Chi", landed guest spots on Fox's In Living Color and NBC's The Fresh Prince of Bel-Air, as well as a featured role in the television film Revenge of the Nerds III: The Next Generation.</p>
+<p>In 1998, he was a co-star of Mercury Rising, alongside Bruce Willis. He was later given the role of Principal Steven Harper on the series Boston Public. Much of McBride's work saw him playing right-hand man to the hero, as in the films Mercury Rising and The Terminal. He is also notable for television roles on The John Larroquette Show, House, The Secret Diary of Desmond Pfeiffer, Killer Instinct, and Pushing Daisies.</p>
+<p id="sec-mid-2">McBride's other film credits included Cradle 2 the Grave, The Distinguished Gentleman, Gone in 60 Seconds, The Frighteners, Narc, Disney's The Kid, I, Robot, Roll Bounce, Annapolis, Hoodlum, Undercover Brother, Let's Go to Prison, and The Brothers Solomon. He portrayed eight different characters in the play Nagataki Sake, directed by Robert Downey, Sr.</p>
+<p>He starred in Human Target as Winston, business partner of Christopher Chance (the protagonist). The show premiered on January 17, 2010, on FOX.</p>
+<p>From 2013 to 2020, he starred on Hawaii Five-0 as Captain Lou Grover. He previously worked with co-star Scott Caan in Gone in 60 Seconds.</p>
+<p>In May 2021, Chi McBride signed with Verve.</p>
+<p>On May 14, 2021, CBS announced that McBride would star along with Pete Holmes and Katie Lowes in a sitcom based around the life of laid-off auto worker-turned-professional bowler Tom Smallwood. McBride played Archie, a bowling alley owner who serves as friend and mentor to the main character played by Holmes. The multi-camera series How We Roll debuted on March 31, 2022.</p>
+<h2 style="margin-top:22px; margin-bottom:10px;">Personal life and death</h2>
+<p>McBride was married to Julissa Marquez, and they had a son.</p>
+<p>On December 2, 2026, McBride's son announced that McBride had died in Los Angeles.  He was 65 years old.</p>
+<h2 style="margin-top:22px; margin-bottom:10px;">Filmography</h2>
+<h3 style="margin-top:22px; margin-bottom:10px;">Film</h3>
+<h3 style="margin-top:22px; margin-bottom:10px;">Television</h3>
+<p id="sec-end-2" style="font-size:12px; color:#64748b; margin-top:16px;">
+        Source: Wikipedia (EN) • Content licensed under CC BY-SA.
+    </p>
+<p style="margin-top: 25px;">
+<a href="https://en.wikipedia.org/wiki/Chi_McBride" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                → Read original article on Wikipedia (EN)
+            </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+                    
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="artikel/jensen-huang-1.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #1. Jensen Huang
+        </a>
+        
+    </div>
+    
+                </div>
+            </div>
+
+            <div class="article-card" id="artikel-1" data-id="1" data-url="artikel/jensen-huang-1.html" data-title="jensen huang" data-category="General" data-source="wikipedia">
+                <div>
+                    <a href="artikel/jensen-huang-1.html" style="text-decoration:none;">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/c/c8/Jensen_Huang_Stanford_2026-04-30_010_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original" alt="Jensen Huang" loading="lazy">
+                    </a>
+                    <div class="badge-row">
+                        <div>
+                            <span class="cat-badge" onclick="filterByCategory('General', null)">General</span>
+                            <span class="cat-badge" style="background:#fef3c7; color:#d97706; margin-left:4px;">⚖️ Neutral</span>
+                        </div>
+                        <span class="source-badge wiki-source">🌐 Wikipedia</span>
+                    </div>
+                    <h2><a href="artikel/jensen-huang-1.html">#1. Jensen Huang</a></h2>
+                    <div class="article-meta">📅 04 Dec 2026 • ⏱️ 13m • 📚 Deep Dive (2519 w)</div>
+                </div>
+                <div class="card-actions">
+                    <a class="btn" href="artikel/jensen-huang-1.html">📖 Baca</a>
+                    <button class="btn" style="background:#334155;" onclick="openModal(1)">👁️ Quick</button>
+                    <button class="btn btn-save" id="save-btn-1" onclick="toggleBookmark(1)">🔖 Save</button>
+                    <button class="btn btn-share" onclick="copyShareLink('artikel/jensen-huang-1.html', this)">🔗 Share</button>
+                    <button class="btn btn-pdf" onclick="downloadPDF('content-1', 'Jensen Huang')">📄 PDF</button>
+                </div>
+                <div id="content-1" style="display:none;" data-raw-title="Jensen Huang">
+                    <div class="badge-row" style="justify-content:flex-start;">
+                        <span class="cat-badge" onclick="filterByCategory('General', null); closeModal();">General</span>
+                        <span class="cat-badge" style="background:#fef3c7; color:#d97706; margin-left:4px;">⚖️ Neutral</span>
+                        <span class="source-badge wiki-source">🌐 Wikipedia</span>
+                        <a href="artikel/jensen-huang-1.html" class="cat-badge" style="background:#10b981; color:#fff; text-decoration:none;">↗ Open Full Page</a>
+                    </div>
+                    <h2 style="margin-top:8px;">Jensen Huang</h2>
+                    <p style="font-size:12px; color:var(--text-muted);">📅 04 Dec 2026 | ⏱️ 13 min read (2519 words, 📚 Deep Dive) | Source: Wikipedia</p>
+                    <div class="social-share-bar">
+                        <button class="share-pill" style="background:#25d366;" onclick="shareToSocial('whatsapp', 'Jensen Huang', 'artikel/jensen-huang-1.html')">💬 WhatsApp</button>
+                        <button class="share-pill" style="background:#000000;" onclick="shareToSocial('twitter', 'Jensen Huang', 'artikel/jensen-huang-1.html')">✖ X / Twitter</button>
+                        <button class="share-pill" style="background:#1877f2;" onclick="shareToSocial('facebook', 'Jensen Huang', 'artikel/jensen-huang-1.html')">f Facebook</button>
+                        <button class="share-pill" style="background:#229ed9;" onclick="shareToSocial('telegram', 'Jensen Huang', 'artikel/jensen-huang-1.html')">✈ Telegram</button>
+                        <button class="share-pill" style="background:#64748b;" onclick="copyFullArticleText('content-1', this)">📋 Copy Text</button>
+                        <button class="share-pill" style="background:#0f172a;" onclick="copyMarkdownText('Jensen Huang', 'content-1', this)">📝 Markdown</button>
+                        <button class="share-pill" style="background:#0d6efd;" onclick="speakArticle('content-1', this)">🔊 Listen</button>
+                        <button class="share-pill" style="background:#475569;" onclick="printArticle('content-1')">🖨️ Print</button>
+                        <button class="share-pill" style="background:#7c3aed;" onclick="toggleAutoScroll(this)">📜 Auto-Scroll</button>
+                        <button class="share-pill" style="background:#d97706;" onclick="copyCitation('Jensen Huang', 'Wikipedia', '04 Dec 2026', this)">📌 Cite</button>
+                        <button class="share-pill" style="background:#0284c7;" onclick="showQRCode(1, 'artikel/jensen-huang-1.html')">📱 QR Code</button>
+                    </div>
+                    <div id="qrcode-1" style="display:none; text-align:center; margin:15px 0; padding:10px; background:#fff; border-radius:8px; width:fit-content; margin-left:auto; margin-right:auto;"></div>
+                    
+                    <div style="margin: 15px 0; padding: 10px; background: var(--bg-color); border: 1px solid var(--border); border-radius: 8px;">
+                        <textarea id="notes-1" placeholder="Tulis catatan pribadi atau highlight teks artikel di sini..." style="width: 100%; height: 60px; background: transparent; border: none; color: var(--text-main); resize: vertical; outline: none; font-family: inherit;" oninput="savePersonalNote(1)"></textarea>
+                    </div>
+
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+                        <div id="timeRemaining-1" style="font-size:12px; font-weight:600; color:var(--primary);">⏱️ ~13 mins left to finish</div>
+                        <div id="readPct-1" style="font-size:12px; font-weight:700; color:var(--text-muted);">📖 0% read</div>
+                    </div>
+                    <hr style="border:0; border-top:1px solid var(--border); margin:15px 0;">
+                    
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>Topic Description: Taiwanese-American business executive (born 1963)</li><li style='margin-bottom:6px;'>Jen-Hsun "Jensen" Huang (born February 17, 1963) is a Taiwanese and American  electrical engineer and business executive who is the co-founder, president, and chief executive officer (CEO) of Nvidia, one of the world's most valuable companies.</li><li style='margin-bottom:6px;'>Born in Taipei, Huang spent his childhood in Taiwan and Thailand before immigrating to the United States.</li></ul>
+        </div>
+        
+                    
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-1" onclick="jumpToSection(event, 'sec-start-1')" style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-1" onclick="jumpToSection(event, 'sec-mid-1')" style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-1" onclick="jumpToSection(event, 'sec-end-1')" style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img alt="Jensen Huang" loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/c/c8/Jensen_Huang_Stanford_2026-04-30_010_%28cropped%29.jpg?utm_source=en.wikipedia.org&amp;utm_campaign=api&amp;utm_content=original" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-1"><strong>Topic Description:</strong> Taiwanese-American business executive (born 1963)</p>
+<p>Jen-Hsun "Jensen" Huang (born February 17, 1963) is a Taiwanese and American  electrical engineer and business executive who is the co-founder, president, and chief executive officer (CEO) of Nvidia, one of the world's most valuable companies. As of December 2026, Forbes estimates his net worth at US$132.4 billion, making him the 13th-wealthiest person in the world.</p>
+<p>Born in Taipei, Huang spent his childhood in Taiwan and Thailand before immigrating to the United States. After earning a master's degree from Stanford University, he launched Nvidia alongside Chris Malachowsky and Curtis Priem from a Denny's restaurant in San Jose, California, in 1993. Huang led the company out of near-bankruptcy during the 1990s and oversaw its expansion from graphics processing unit (GPU) development into high-performance computing and artificial intelligence (AI).</p>
+<p>Under Huang's leadership, Nvidia experienced massive growth during the AI boom, becoming the first company to reach a market capitalization of more than $5 trillion in 2025. He briefly resigned from Nvidia in 2026 after reports of extramarital affairs, one of which caused U.S. national security concerns over Chinese espionage.</p>
+<p>In 2021 and 2024, Time magazine included Huang in its list of the most influential people, and later named him as one of the "Architects of AI" for its 2025 Person of the Year. He was awarded the Queen Elizabeth Prize for Engineering in 2025 and the IEEE Medal of Honor and the National Medal of Science in 2026 for his contributions to  machine learning and computational science.</p>
+<h2 style="margin-top:22px; margin-bottom:10px;">Early life and education</h2>
+<p>Huang was born in Taipei, Taiwan, on February 17, 1963, and moved to the southern city of Tainan as a child. He is the second son of Huang Hsing-tai, a chemical engineer at an oil refinery, and Lo Tsai-hsiu, a schoolteacher. They were a middle-class Taiwanese family that relocated often, and were native speakers of Taiwanese Hokkien. Each day, Jensen's mother randomly selected 10 words from the dictionary to teach her sons English. When he was five years old, Huang's family moved to Thailand to support his father's refinery career and remained there for approximately four years. He attended Ruamrudee International School while in Bangkok.</p>
+<p>In the late 1960s, Hsing-tai traveled from Taiwan to New York City to train under an air conditioning company and, after returning home, resolved to send his sons to the United States. When he was nine years old, Jensen's parents sent him to live in the U.S., even though he did not yet speak English fluently. He and his older brother moved in 1973 to live with an uncle in Tacoma, Washington. Both Huang's aunt and uncle were recent immigrants to Washington state; they accidentally enrolled him and his brother in the Oneida Baptist Institute, a religious reform academy in Oneida, Kentucky, for troubled youth, mistakenly believing it to be a prestigious boarding school. In order to afford the academy's tuition, Jensen's parents sold nearly all their possessions.</p>
+<p>At the age of 10, Huang lived with his older brother in the boys' dormitory at Oneida Institute. Because he was too young to attend classes there, Huang enrolled at Oneida Elementary School, a public school in town, arriving as "an undersized Asian immigrant with long hair and heavily accented English". He was frequently bullied and beaten by classmates. In Oneida, Huang cleaned toilets every day, learned to play table tennis, joined a swimming team, and appeared in Sports Illustrated at age 14. He taught his roommate how to read in exchange for being taught how to bench press. In 2002, Huang said he remembered the part of his life in Kentucky "more vividly than just about any other".</p>
+<p>Two years after Huang arrived in Oneida, his parents moved to the United States and settled in Beaverton, Oregon, after which the brothers withdrew from school in Kentucky to live with them. As a teenager, Huang attended Aloha High School in Aloha, Oregon, where he excelled academically. He skipped two grades, graduated at age 16, and became a nationally ranked table-tennis player, in addition to being a member of its mathematics, computer, and science clubs. In 1977, the school purchased an Apple II computer which Huang used to play Super Star Trek, a text-based video game, and to program in BASIC, creating his own version of Snake.</p>
+<p>Huang's first job, at the age of 15, was working the graveyard shift at a local Denny's restaurant as a dishwasher, busboy, and waiter from 1978 to 1983. After high school, he enrolled at Oregon State University because of its engineering program and affordable in-state tuition. He studied electrical engineering and graduated in 1984 with a bachelor's degree with highest honors. Huang later recalled, "I was the youngest kid in school, in class" and the only student who "looked like a child". While working as a microchip designer in Silicon Valley, he took graduate classes at Stanford University, where he earned a master's degree in electrical engineering in 1992.</p>
+<h2 style="margin-top:22px; margin-bottom:10px;">AMD and LSI Logic</h2>
+<p>After college, Huang worked as a microchip designer in Silicon Valley. He was approached for positions at Texas Instruments, Advanced Micro Devices (AMD), and LSI Logic, ultimately choosing the California-based AMD due to already being familiar with the company. From 1984 to 1985, Huang designed AMD microprocessors while attending Stanford. However, when he heard of new chip design processes at LSI Logic, Huang left AMD to assume a role as a technical officer at LSI Logic, working under a startup company, Sun Microsystems, where he met engineers Chris Malachowsky and Curtis Priem.</p>
+<p>LSI was in contract with Sun Microsystems and had introduced Huang to Malachowsky and Priem, who were working on a new graphics accelerator card. While the three produced the card's manufacturing process, the relationship between Malachowsky and Priem became strained as the two disputed the chip's design, leading to infighting; according to Malachowsky, they "broke every tool that LSI Logic had in their standard portfolio".</p>
+<p>In 1989, Huang, Malachowsky, and Priem finalized the accelerator, which they called the "GX graphics engine". GX was a widespread financial success; the sales of the graphics engine contributed to Sun Microsystems' revenue increasing from $262 million in 1987 to $656 million in 1990, and Huang was promoted to be the director of LSI's CoreWare, a division that manufactured chips for hardware vendors. He stayed at LSI until 1993.</p>
+<h2 style="margin-top:22px; margin-bottom:10px;">Nvidia</h2>
+<h3 style="margin-top:22px; margin-bottom:10px;">Founding</h3>
+<p>When business began to slow for Sun Microsystems after 1990, Huang, alongside Priem and Malachowsky, resigned to found a venture making graphics chips for PC games. They initially named their new company "NVision" until Huang suggested that the company be named based on the Latin word invidia, as Priem wanted competitors to turn "green with envy". They eventually dropped the "i" to honor the NV1 chip that they were then developing. The three met frequently in 1992 at a Denny's roadside diner in East San Jose to formulate a business plan. Huang chose for them to meet at Denny's due to his prior work experience at the restaurant chain and because it was "quieter than home and had cheap coffee". The three founded the company during one meeting at a breakfast booth at the diner.</p>
+<p>To formally incorporate the company, Huang found a lawyer, James Gaither of Cooley Godward, who used $200 of Huang's money to capitalize the company. After that meeting, Huang went back to Priem and Malachowsky to ask each of them for $200 for their respective shares of the company, which meant that Nvidia's initial capital was $600. On April 5, 1993, Huang personally signed Nvidia's original articles of incorporation into effect.</p>
+<p>Although he had left LSI, Huang remained in good standing with the company and was able to secure funding for Nvidia from LSI's CEO, Wilfred Corrigan, who introduced Huang to venture capitalist Don Valentine. Valentine, the leader of Sequoia Capital, chose to invest in Nvidia through Corrigan's support, as did Sutter Hill Ventures. The funding enabled Nvidia to begin development efforts toward its first chip and to begin paying wages for its employees. By the first day of operation, Huang was made Nvidia's president and CEO. Even though Huang, at age 30, was younger than Priem and Malachowsky, both Priem and Malachowsky believed that he was prepared to be CEO. According to Priem, "we basically deferred to Jensen on day one" and told Huang, "you're in charge of running the company—all the stuff Chris and I don't know how to do".</p>
+<h3 style="margin-top:22px; margin-bottom:10px;">President and CEO (1993–present)</h3>
+<p id="sec-mid-1">By 2024, Huang had been Nvidia's chief executive for over three decades, a tenure described by The Wall Street Journal as "almost unheard of in fast-moving Silicon Valley". He owns 3.6% of Nvidia's stock, which went public in 1999. He earned US$24.6 million as CEO in 2007, ranking him as the 61st highest paid U.S. CEO by Forbes. According to Huang, the three co-founders in 1993 had "no idea how" to start a company, "building Nvidia turned out to have been a million times harder" than they expected, and they probably would not have done it if they had realized up front "the pain and suffering [involved] ... the challenges [they were] going to endure, the embarrassment and the shame, and the list of all the things that [would] go wrong."</p>
+<p>For its first graphics accelerator chips, Nvidia focused on rendering quadrilateral primitives (forward texture mapping) instead of the triangle primitives preferred by its competitors, and barely survived long enough to successfully pivot to triangles only because Sega agreed to keep Nvidia alive with a $5 million investment. By the time the RIVA 128 was released in August 1997 and saved the company, Nvidia was down to one month of payroll. This resulted in the "unofficial company motto": "Our company is thirty days from going out of business." Huang regularly began presentations to Nvidia staff with those words for many years. However, Huang regards the "pain and suffering" of Nvidia's early years as essential to the company's success in later years, because it forced him to become a better leader.</p>
+<p>Huang did not keep a fixed office. He roamed Nvidia's headquarters and settled temporarily in conference rooms as needed. He has said he does not wear a watch, because he believes that "now is the most important time". He preferred to maintain a relatively flat management structure, with around 60 direct reports as of November 2024, based upon his view that people reporting directly to him "should be at the top of their game" and "require the least amount of pampering".</p>
+<p>His management style has also been characterized as abusive and belittling by employees, with Huang making graphic threats and ridiculing subordinates in front of colleagues or clients. In 2005, Nvidia terminated a vice president of human resources, Michael Winston, who objected to Huang's behavior. In response to the threat of legal action, Nvidia later settled with Winston for over a million dollars, though the company denied wrongdoing.</p>
+<p>Historically, Huang and Nvidia were well-known only among the gamers and computer graphics experts who were the original intended markets for Nvidia's graphics processing unit (GPU) products. In 2017, a Fortune profile article suggested: "If you haven't heard of Nvidia, you can be forgiven." During the AI boom, Huang's net worth rose rapidly along with the value of Nvidia's stock, from US$3 billion in 2019 to US$90 billion in May 2024. During the same timeframe, Huang became more widely known. In March 2024, Mark Zuckerberg wrote on Instagram with a picture of himself and Huang wearing each other's signature jacket: "He's like Taylor Swift, but for tech".</p>
+<p>In June 2024, Nvidia's market capitalization reached US$3 trillion for the first time and Huang's net worth grew to US$100 billion. By then, the news media was using the term "Jensanity" to refer to Huang's celebrity status in Taiwan, and it was compared to the "Linsanity" phenomenon of 2012. Huang was the center of attention at Computex 2024 in Taipei, even though he was not on the official speaking program. Large crowds of fans and paparazzi followed Huang and his family members around every time they appeared in public during their 2024 visit to Taiwan.</p>
+<p>In January 2025, Huang delivered the keynote address at the Consumer Electronics Show in Las Vegas. During this keynote, Huang made a number of announcements such as a new gaming GPU series called the GeForce RTX 50 series for both PCs and laptops. In October 2025, Nvidia became the first publicly traded company in the world to reach a market capitalization exceeding $5 trillion.</p>
+<p>In 2026, Huang was appointed to the President's Council of Advisors on Science and Technology (PCAST) by President Donald Trump.</p>
+<h3 style="margin-top:22px; margin-bottom:10px;">Affairs scandal</h3>
+<p>In October 2026, The New York Times published a series of reports that the United States federal government believed Huang had a "close relationship" with an unrelated Chinese tech executive Alice Huang. Alice Huang worked at Megaspeed, a Singapore-based company that bought Nvidia's AI chips, and it was reported that U.S. intelligence sources believed she was recruited by China's Ministry of State Security as a spy.</p>
+<p>Following these reports, on November 8, Jensen Huang admitted to marital infidelity in an internal memo to Nvidia employees. Nvidia's board accepted Huang's resignation as president, CEO and a director on November 11. Nvidia announced on November 23 that its board had voted unanimously to reinstate Huang as president, chief executive, and a director. In the following month, Huang testified in front of the United States Congress in both closed-door and public hearings over U.S. concerns over Chinese espionage.</p>
+<h2 style="margin-top:22px; margin-bottom:10px;">Personal life</h2>
+<p>As of December 2026, Forbes estimates Huang's net worth to be US$132.4 billion, making him the 13th-wealthiest person in the world.</p>
+<p>While at Oregon State University, Huang met his future wife, Lori Huang (née Mills), who was his engineering lab partner at the time. They have two children. The Huang family lived in ordinary middle-class starter homes in San Jose before Nvidia went public in 1999. In 2003, they moved to a larger house in nearby Los Altos Hills and they acquired a second home in Wailea, Hawaii, the following year. In 2017, a limited liability company reportedly linked to the Huangs acquired a mansion in San Francisco for $38 million.</p>
+<p>Huang is a relative of Lisa Su, AMD's chair and CEO. Huang's mother is the youngest sister of Su's maternal grandfather, making them first cousins, once removed. Huang was unaware of their familial connection until Su became AMD's CEO.</p>
+<p>A December 2024 investigation by The New York Times reported that Huang had set up an intentionally defective grantor trust and a grantor retained annuity trust. It was estimated that these trusts and his foundation would reduce his family's estate tax by US$8 billion.</p>
+<p>Huang has dual Taiwanese and United States citizenship. During his time at AMD in 1984, Huang, who grew up speaking Taiwanese Hokkien, began learning Mandarin Chinese in order to communicate with Chinese photomask workers employed at the company. He has said that he learned the language phonetically through regular conversations with his co-workers. He makes frequent visits back to Taiwan.</p>
+<p id="sec-end-1" style="font-size:12px; color:#64748b; margin-top:16px;">
+        Source: Wikipedia (EN) • Content licensed under CC BY-SA.
+    </p>
+<p style="margin-top: 25px;">
+<a href="https://en.wikipedia.org/wiki/Jensen_Huang" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                → Read original article on Wikipedia (EN)
+            </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+                    
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="artikel/chi-mcbride-2.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #2. Chi McBride
+        </a>
+        
+    </div>
+    
+                </div>
+            </div>
+
+        </div>
+        <div class="pagination">
+            <a href="index.html" class="active">Halaman 1</a>
+        </div>
+    </div>
+
+    <button class="back-to-top" id="backToTopBtn" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">↑</button>
+
+    <div id="articleModal" class="modal">
+        <div class="modal-content" id="modalContainer" onscroll="onModalScroll()">
+            <div class="modal-sticky-bar">
+                <div class="progress-track"><div class="progress-fill" id="readingProgressBar"></div></div>
+                <div class="modal-toolbar">
+                    <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
+                        <span style="font-size:12px; color:var(--text-muted); font-weight:600;">Font:</span>
+                        <button class="ctrl-btn" style="padding:4px 8px;" onclick="changeModalFont(-1)">A-</button>
+                        <button class="ctrl-btn" style="padding:4px 8px;" onclick="changeModalFont(1)">A+</button>
+                        <button class="ctrl-btn" style="padding:4px 8px;" onclick="cycleFontFamily()">🔤 Style</button>
+                        <button class="ctrl-btn" style="padding:4px 8px;" onclick="cycleLineSpacing()">📏 Spacing</button>
+                        <button class="ctrl-btn" style="padding:4px 8px;" onclick="cycleWpmSpeed()">⚡ WPM (<span id="wpmLabel">200</span>)</button>
+                        <button class="ctrl-btn" style="padding:4px 8px;" onclick="toggleZenMode()" id="zenBtn">🧘 Zen</button>
+                    </div>
+                    <span class="close-modal" onclick="closeModal()">&times;</span>
+                </div>
+            </div>
+            <div id="modalBody" onmouseup="handleTextHighlight(event)"></div>
+        </div>
+    </div>
+
+    <div id="analyticsModal" class="modal">
+        <div class="modal-content" style="max-width: 480px; padding: 30px;">
+            <h3>📊 Reading Analytics Dashboard</h3>
+            <div id="analyticsContent" style="margin: 20px 0; font-size: 15px; line-height: 1.8;">
+                <p><b>Total Artikel Dibaca:</b> <span id="statReadCount">0</span></p>
+                <p><b>Total Bookmark Tersimpan:</b> <span id="statSavedCount">0</span></p>
+                <p><b>Streak Membaca:</b> <span id="statStreak">1</span> Hari</p>
+            </div>
+            <button class="ctrl-btn" onclick="closeAnalyticsModal()" style="width:100%; padding: 10px;">Tutup</button>
+        </div>
+    </div>
+
+    <script>
+        let currentCategory = 'All';
+        let modalFontSize = 16;
+        let activeReadingId = null;
+        let fontStyles = ['sans', 'serif', 'mono'];
+        let currentFontIdx = 0;
+        let spacingStyles = ['normal', 'relaxed', 'compact'];
+        let currentSpacingIdx = 0;
+        let wpmSpeeds = [150, 200, 300];
+        let currentWpmIdx = 1;
+        let autoScrollInterval = null;
+        let selectedTextRange = null;
+
+        function getSavedIds() {
+            try { return JSON.parse(localStorage.getItem('savedArticles') || '[]'); } catch (e) { return []; }
+        }
+
+        function getHistoryIds() {
+            try { return JSON.parse(localStorage.getItem('readHistory') || '[]'); } catch (e) { return []; }
+        }
+
+        function recordClick(id) {
+            let pop = JSON.parse(localStorage.getItem('popularClicks') || '{}');
+            pop[id] = (pop[id] || 0) + 1;
+            localStorage.setItem('popularClicks', JSON.stringify(pop));
+        }
+
+        function recordHistory(id) {
+            let hist = getHistoryIds().filter(x => x !== id);
+            hist.unshift(id);
+            if (hist.length > 50) hist.pop();
+            localStorage.setItem('readHistory', JSON.stringify(hist));
+        }
+
+        function exportHistoryJSON() {
+            let data = {
+                saved: getSavedIds(),
+                history: getHistoryIds(),
+                exportedAt: new Date().toISOString()
+            };
+            let blob = new Blob([JSON.stringify(data, null, 2)], {type: 'application/json'});
+            let url = URL.createObjectURL(blob);
+            let a = document.createElement('a');
+            a.href = url;
+            a.download = 'reader_history_backup.json';
+            a.click();
+        }
+
+        function openAnalyticsModal() {
+            document.getElementById('statReadCount').innerText = getHistoryIds().length;
+            document.getElementById('statSavedCount').innerText = getSavedIds().length;
+            document.getElementById('statStreak').innerText = localStorage.getItem('readerStreak') || '1';
+            document.getElementById('analyticsModal').style.display = 'flex';
+        }
+
+        function closeAnalyticsModal() {
+            document.getElementById('analyticsModal').style.display = 'none';
+        }
+
+        function applyCustomColor(color) {
+            document.documentElement.style.setProperty('--primary', color);
+            localStorage.setItem('customPrimaryColor', color);
+        }
+
+        let savedColor = localStorage.getItem('customPrimaryColor');
+        if (savedColor) {
+            document.documentElement.style.setProperty('--primary', savedColor);
+            let picker = document.getElementById('customColorPicker');
+            if (picker) picker.value = savedColor;
+        }
+
+        function startVoiceSearch() {
+            if (!('webkitSpeechRecognition' in window) && !('SpeechRecognition' in window)) {
+                alert('Pencarian suara tidak didukung di browser ini.');
+                return;
+            }
+            let SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+            let recognition = new SpeechRecognition();
+            recognition.lang = 'en-US';
+            recognition.onresult = function(event) {
+                let speechText = event.results[0][0].transcript;
+                document.getElementById('searchInput').value = speechText;
+                filterArticles();
+            };
+            recognition.start();
+        }
+
+        function checkStreak() {
+            let lastVisit = localStorage.getItem('lastVisitDate');
+            let streak = parseInt(localStorage.getItem('readerStreak') || '1');
+            let today = new Date().toISOString().slice(0, 10);
+            if (lastVisit !== today) {
+                if (lastVisit) {
+                    let d1 = new Date(lastVisit);
+                    let d2 = new Date(today);
+                    let diffTime = Math.abs(d2 - d1);
+                    let diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+                    if (diffDays === 1) streak += 1;
+                    else if (diffDays > 1) streak = 1;
+                }
+                localStorage.setItem('lastVisitDate', today);
+                localStorage.setItem('readerStreak', streak);
+            }
+            let badge = document.getElementById('streakBadge');
+            if (badge) badge.innerText = `🔥 Streak: ${streak} Days`;
+        }
+
+        function syncBookmarkUI() {
+            let saved = getSavedIds();
+            document.getElementById('savedCount').innerText = saved.length;
+            document.querySelectorAll('.btn-save').forEach(btn => {
+                let id = parseInt(btn.id.replace('save-btn-', ''));
+                if (saved.includes(id)) {
+                    btn.classList.add('saved');
+                    btn.innerText = '✅ Saved';
+                } else {
+                    btn.classList.remove('saved');
+                    btn.innerText = '🔖 Save';
+                }
+            });
+        }
+
+        function toggleBookmark(id) {
+            let saved = getSavedIds();
+            if (saved.includes(id)) {
+                saved = saved.filter(item => item !== id);
+            } else {
+                saved.push(id);
+            }
+            localStorage.setItem('savedArticles', JSON.stringify(saved));
+            syncBookmarkUI();
+            if (currentCategory === 'SAVED') filterArticles();
+        }
+
+        function savePersonalNote(id) {
+            let val = document.getElementById('notes-' + id).value;
+            localStorage.setItem('note_' + id, val);
+        }
+
+        function getFullArticleUrl(relUrl) {
+            let base = window.location.href.substring(0, window.location.href.lastIndexOf('/') + 1);
+            return base + relUrl;
+        }
+
+        function showQRCode(id, relUrl) {
+            let qrDiv = document.getElementById('qrcode-' + id);
+            if (qrDiv.innerHTML !== '') {
+                qrDiv.style.display = qrDiv.style.display === 'none' ? 'block' : 'none';
+                return;
+            }
+            qrDiv.style.display = 'block';
+            new QRCode(qrDiv, { text: getFullArticleUrl(relUrl), width: 140, height: 140 });
+        }
+
+        function handleTextHighlight(event) {
+            let selection = window.getSelection();
+            let popup = document.getElementById('floatingNotePopup');
+            if (!selection.isCollapsed && selection.rangeCount > 0) {
+                selectedTextRange = selection.getRangeAt(0);
+                popup.style.top = (event.pageY - 40) + 'px';
+                popup.style.left = event.pageX + 'px';
+                popup.style.display = 'block';
+            } else {
+                popup.style.display = 'none';
+            }
+        }
+
+        function quickSaveHighlightToNotes() {
+            if (!selectedTextRange || !activeReadingId) return;
+            let span = document.createElement('mark');
+            span.appendChild(selectedTextRange.extractContents());
+            selectedTextRange.insertNode(span);
+            
+            let textarea = document.getElementById('notes-' + activeReadingId);
+            if (textarea) {
+                textarea.value = (textarea.value ? textarea.value + '\n- ' : '- ') + span.innerText;
+                savePersonalNote(activeReadingId);
+            }
+            document.getElementById('floatingNotePopup').style.display = 'none';
+            window.getSelection().removeAllRanges();
+        }
+
+        function cycleThemeMode() {
+            let current = localStorage.getItem('themeMode') || 'light';
+            let next = 'light';
+            document.body.classList.remove('dark-mode', 'sepia-mode', 'oled-mode');
+
+            if (current === 'light') { next = 'dark'; document.body.classList.add('dark-mode'); }
+            else if (current === 'dark') { next = 'sepia'; document.body.classList.add('sepia-mode'); }
+            else if (current === 'sepia') { next = 'oled'; document.body.classList.add('oled-mode'); }
+            else { next = 'light'; }
+
+            localStorage.setItem('themeMode', next);
+            updateThemeButtonText(next);
+        }
+
+        function updateThemeButtonText(mode) {
+            let btn = document.getElementById('themeBtn');
+            if (!btn) return;
+            if (mode === 'dark') btn.innerText = '🌙 Dark';
+            else if (mode === 'sepia') btn.innerText = '📜 Sepia';
+            else if (mode === 'oled') btn.innerText = '⬛ OLED';
+            else btn.innerText = '☀️ Light';
+        }
+
+        let savedTheme = localStorage.getItem('themeMode') || 'light';
+        if (savedTheme === 'dark') document.body.classList.add('dark-mode');
+        else if (savedTheme === 'sepia') document.body.classList.add('sepia-mode');
+        else if (savedTheme === 'oled') document.body.classList.add('oled-mode');
+        updateThemeButtonText(savedTheme);
+
+        function cycleFontFamily() {
+            currentFontIdx = (currentFontIdx + 1) % fontStyles.length;
+            let st = fontStyles[currentFontIdx];
+            document.body.classList.remove('font-serif', 'font-mono');
+            if (st === 'serif') document.body.classList.add('font-serif');
+            if (st === 'mono') document.body.classList.add('font-mono');
+        }
+
+        function cycleLineSpacing() {
+            currentSpacingIdx = (currentSpacingIdx + 1) % spacingStyles.length;
+            let sp = spacingStyles[currentSpacingIdx];
+            document.body.classList.remove('spacing-relaxed', 'spacing-compact');
+            if (sp === 'relaxed') document.body.classList.add('spacing-relaxed');
+            if (sp === 'compact') document.body.classList.add('spacing-compact');
+        }
+
+        function cycleWpmSpeed() {
+            currentWpmIdx = (currentWpmIdx + 1) % wpmSpeeds.length;
+            let wpm = wpmSpeeds[currentWpmIdx];
+            document.getElementById('wpmLabel').innerText = wpm;
+            if (activeReadingId) onModalScroll();
+        }
+
+        function toggleZenMode() {
+            document.body.classList.toggle('zen-mode');
+            let isZen = document.body.classList.contains('zen-mode');
+            document.getElementById('zenBtn').innerText = isZen ? '⚡ Exit Zen' : '🧘 Zen';
+        }
+
+        function toggleAutoScroll(btn) {
+            if (autoScrollInterval) {
+                clearInterval(autoScrollInterval);
+                autoScrollInterval = null;
+                btn.innerText = '📜 Auto-Scroll';
+                btn.style.background = '#7c3aed';
+            } else {
+                btn.innerText = '⏹️ Stop Scroll';
+                btn.style.background = '#dc2626';
+                let container = document.getElementById('modalContainer');
+                autoScrollInterval = setInterval(() => {
+                    if (container.scrollTop + container.clientHeight >= container.scrollHeight) {
+                        clearInterval(autoScrollInterval);
+                        autoScrollInterval = null;
+                        btn.innerText = '📜 Auto-Scroll';
+                        btn.style.background = '#7c3aed';
+                    } else {
+                        container.scrollTop += 1.5;
+                    }
+                }, 30);
+            }
+        }
+
+        function searchTopic(keyword) {
+            let input = document.getElementById('searchInput');
+            input.value = keyword;
+            filterArticles();
+        }
+
+        function filterByCategory(category, btnElement) {
+            currentCategory = category;
+            if (btnElement) {
+                document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+                btnElement.classList.add('active');
+            }
+            filterArticles();
+        }
+
+        function filterArticles() {
+            let input = document.getElementById('searchInput').value.toLowerCase();
+            let saved = getSavedIds();
+            let hist = getHistoryIds();
+            let cards = document.getElementsByClassName('article-card');
+
+            for (let i = 0; i < cards.length; i++) {
+                let id = parseInt(cards[i].getAttribute('data-id'));
+                let title = cards[i].getAttribute('data-title');
+                let cat = cards[i].getAttribute('data-category');
+                let source = cards[i].getAttribute('data-source');
+                
+                let matchText = true;
+                if (input.startsWith('source:')) {
+                    let qSource = input.replace('source:', '').trim();
+                    matchText = source.includes(qSource);
+                } else {
+                    matchText = title.includes(input);
+                }
+                
+                let matchCat = true;
+                if (currentCategory === 'SAVED') matchCat = saved.includes(id);
+                else if (currentCategory === 'HISTORY') matchCat = hist.includes(id);
+                else if (currentCategory === 'POPULAR') {
+                    let pop = JSON.parse(localStorage.getItem('popularClicks') || '{}');
+                    matchCat = (pop[id] || 0) > 0;
+                }
+                else if (currentCategory !== 'All') matchCat = (cat === currentCategory);
+
+                cards[i].style.display = (matchText && matchCat) ? "" : "none";
+            }
+        }
+
+        function sortArticles() {
+            let order = document.getElementById('sortOrder').value;
+            let grid = document.getElementById('articleGrid');
+            let cards = Array.from(grid.getElementsByClassName('article-card'));
+            cards.sort((a, b) => {
+                let idA = parseInt(a.getAttribute('data-id'));
+                let idB = parseInt(b.getAttribute('data-id'));
+                if (currentCategory === 'POPULAR') {
+                    let pop = JSON.parse(localStorage.getItem('popularClicks') || '{}');
+                    let pA = pop[idA] || 0;
+                    let pB = pop[idB] || 0;
+                    if (pA !== pB) return pB - pA;
+                }
+                return order === 'newest' ? (idB - idA) : (idA - idB);
+            });
+            cards.forEach(c => grid.appendChild(c));
+        }
+
+        function openRandomArticle() {
+            let cards = Array.from(document.getElementsByClassName('article-card')).filter(c => c.style.display !== 'none');
+            if (!cards.length) return;
+            let randCard = cards[Math.floor(Math.random() * cards.length)];
+            let id = parseInt(randCard.getAttribute('data-id'));
+            openModal(id);
+        }
+
+        function openModal(id) {
+            if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+            let el = document.getElementById('content-' + id);
+            if (!el) return;
+            activeReadingId = id;
+            recordClick(id);
+            recordHistory(id);
+
+            document.getElementById('modalBody').innerHTML = el.innerHTML;
+            
+            let savedNote = localStorage.getItem('note_' + id);
+            if (savedNote) {
+                let textarea = document.getElementById('modalBody').querySelector('#notes-' + id);
+                if (textarea) textarea.value = savedNote;
+            }
+
+            let container = document.getElementById('modalContainer');
+            container.style.fontSize = modalFontSize + 'px';
+            document.getElementById('articleModal').style.display = 'flex';
+            
+            let savedScroll = localStorage.getItem('scrollPos_' + id);
+            container.scrollTop = savedScroll ? parseInt(savedScroll) : 0;
+            
+            document.getElementById('readingProgressBar').style.width = '0%';
+        }
+
+        function closeModal() {
+            if (autoScrollInterval) {
+                clearInterval(autoScrollInterval);
+                autoScrollInterval = null;
+            }
+            if (activeReadingId) {
+                let container = document.getElementById('modalContainer');
+                localStorage.setItem('scrollPos_' + activeReadingId, container.scrollTop);
+            }
+            if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+            document.body.classList.remove('zen-mode');
+            document.getElementById('zenBtn').innerText = '🧘 Zen';
+            document.getElementById('articleModal').style.display = 'none';
+        }
+
+        function changeModalFont(delta) {
+            modalFontSize = Math.min(22, Math.max(13, modalFontSize + delta));
+            document.getElementById('modalContainer').style.fontSize = modalFontSize + 'px';
+        }
+
+        function onModalScroll() {
+            let container = document.getElementById('modalContainer');
+            let scrollTop = container.scrollTop;
+            let scrollHeight = container.scrollHeight - container.clientHeight;
+            let pct = scrollHeight > 0 ? Math.round((scrollTop / scrollHeight) * 100) : 0;
+            document.getElementById('readingProgressBar').style.width = pct + '%';
+
+            if (activeReadingId) {
+                let timeEl = document.getElementById('modalBody').querySelector('#timeRemaining-' + activeReadingId);
+                let pctEl = document.getElementById('modalBody').querySelector('#readPct-' + activeReadingId);
+                let currentWpm = wpmSpeeds[currentWpmIdx];
+                if (timeEl) {
+                    let cardEl = document.getElementById('artikel-' + activeReadingId);
+                    let wordsText = cardEl ? cardEl.querySelector('.article-meta').innerText : '200 words';
+                    let matchW = wordsText.match(/\((\d+)\s+w\)/);
+                    let totalWords = matchW ? parseInt(matchW[1]) : 250;
+                    let remainingWords = Math.max(10, Math.round(totalWords * (1 - (scrollTop / (scrollHeight || 1)))));
+                    let remainingMin = Math.max(1, Math.ceil(remainingWords / currentWpm));
+                    timeEl.innerText = `⏱️ ~${remainingMin} mins left (${currentWpm} WPM)`;
+                }
+                if (pctEl) {
+                    pctEl.innerText = `📖 ${pct}% read`;
+                }
+            }
+        }
+
+        function jumpToSection(event, targetId) {
+            event.preventDefault();
+            let modalBody = document.getElementById('modalBody');
+            let target = modalBody.querySelector('#' + targetId);
+            if (target) {
+                target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        }
+
+        function copyShareLink(relUrl, btn) {
+            let shareUrl = getFullArticleUrl(relUrl);
+            navigator.clipboard.writeText(shareUrl).then(() => {
+                let orig = btn.innerText;
+                btn.innerText = '✅ Copied!';
+                setTimeout(() => { btn.innerText = orig; }, 1800);
+            });
+        }
+
+        function shareToSocial(platform, title, relUrl) {
+            let url = encodeURIComponent(getFullArticleUrl(relUrl));
+            let text = encodeURIComponent(title);
+            let shareLink = '';
+            if (platform === 'whatsapp') shareLink = `https://api.whatsapp.com/send?text=${text}%20${url}`;
+            else if (platform === 'twitter') shareLink = `https://twitter.com/intent/tweet?text=${text}&url=${url}`;
+            else if (platform === 'facebook') shareLink = `https://www.facebook.com/sharer/sharer.php?u=${url}`;
+            else if (platform === 'telegram') shareLink = `https://t.me/share/url?url=${url}&text=${text}`;
+            if (shareLink) window.open(shareLink, '_blank');
+        }
+
+        function copyCitation(title, source, date, btn) {
+            let citeText = `Global News Desk. (${date.slice(-4)}). ${title}. Retrieved from ${window.location.href}`;
+            navigator.clipboard.writeText(citeText).then(() => {
+                let orig = btn.innerText;
+                btn.innerText = '✅ Cited!';
+                setTimeout(() => { btn.innerText = orig; }, 1800);
+            });
+        }
+
+        function copyFullArticleText(elementId, btn) {
+            let el = document.getElementById(elementId);
+            if (!el) return;
+            let text = el.innerText.replace(/Read original article.*/g, '').trim();
+            navigator.clipboard.writeText(text).then(() => {
+                let orig = btn.innerText;
+                btn.innerText = '✅ Text Copied!';
+                setTimeout(() => { btn.innerText = orig; }, 1800);
+            });
+        }
+
+        function copyMarkdownText(title, elementId, btn) {
+            let el = document.getElementById(elementId);
+            if (!el) return;
+            let text = el.innerText.replace(/Read original article.*/g, '').trim();
+            let mdText = `# ${title}\n\n${text}\n\n*Source: ${window.location.href}*`;
+            navigator.clipboard.writeText(mdText).then(() => {
+                let orig = btn.innerText;
+                btn.innerText = '✅ Markdown!';
+                setTimeout(() => { btn.innerText = orig; }, 1800);
+            });
+        }
+
+        function printArticle(elementId) {
+            let el = document.getElementById(elementId);
+            if (!el) return;
+            let w = window.open('', '_blank');
+            w.document.write('<html><head><title>Print Article</title></head><body style="font-family:sans-serif; padding:20px; line-height:1.6;">' + el.innerHTML + '</body></html>');
+            w.document.close();
+            w.print();
+        }
+
+        function speakArticle(elementId, btn) {
+            if (!('speechSynthesis' in window)) {
+                alert('Text-to-speech tidak didukung di browser ini.');
+                return;
+            }
+            let el = document.getElementById(elementId);
+            if (!el) return;
+            let text = el.innerText.replace(/Read original article.*/g, '').replace(/Quick Jump:.*/g, '').trim();
+
+            if (window.speechSynthesis.speaking) {
+                window.speechSynthesis.cancel();
+                btn.innerText = '🔊 Listen';
+                return;
+            }
+
+            let utterance = new SpeechSynthesisUtterance(text);
+            utterance.rate = 1.0;
+            utterance.onend = () => { btn.innerText = '🔊 Listen'; };
+            window.speechSynthesis.speak(utterance);
+            btn.innerText = '⏹️ Stop Audio';
+        }
+
+        window.addEventListener('scroll', () => {
+            let btn = document.getElementById('backToTopBtn');
+            btn.style.display = window.scrollY > 400 ? 'block' : 'none';
+        });
+
+        window.addEventListener('DOMContentLoaded', () => {
+            checkStreak();
+            syncBookmarkUI();
+            let hash = window.location.hash;
+            if (hash && hash.startsWith('#artikel-')) {
+                let id = hash.replace('#artikel-', '');
+                openModal(id);
+            }
+        });
+
+        window.onclick = function(event) {
+            let modal = document.getElementById('articleModal');
+            let analytics = document.getElementById('analyticsModal');
+            if (event.target == modal) {
+                closeModal();
+            }
+            if (event.target == analytics) {
+                closeAnalyticsModal();
+            }
+        }
+
+        function downloadPDF(elementId, filename) {
+            let element = document.getElementById(elementId);
+            let originalDisplay = element.style.display;
+            element.style.display = 'block';
+            
+            const opt = {
+                margin: 10,
+                filename: filename + '.pdf',
+                image: { type: 'jpeg', quality: 0.98 },
+                html2canvas: { scale: 2, useCORS: true },
+                jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
+            };
+
+            html2pdf().set(opt).from(element).save().then(() => {
+                element.style.display = originalDisplay;
+            });
+        }
+    </script>
+</body>
+</html>

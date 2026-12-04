@@ -1,6 +1,10 @@
 {
-  "generated_at": "2026-12-04T07:44:09.337110",
-  "total_articles": 0,
-  "by_category": {},
-  "top_sources": {}
+  "generated_at": "2026-12-04T20:39:19.083727",
+  "total_articles": 2,
+  "by_category": {
+    "General": 2
+  },
+  "top_sources": {
+    "Wikipedia": 2
+  }
 }

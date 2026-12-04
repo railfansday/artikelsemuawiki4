@@ -1,1 +1,26 @@
-[]
+[
+  {
+    "id": 2,
+    "title": "Chi McBride",
+    "url": "https://railfansday.github.io/artikelsemuawiki4/artikel/chi-mcbride-2.html",
+    "source_link": "https://en.wikipedia.org/wiki/Chi_McBride",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/1/13/Chi_McBride_2.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original",
+    "category": "General",
+    "sentiment": "⚖️ Neutral",
+    "source": "Wikipedia",
+    "published": "2026-12-04T20:39:08.256143",
+    "snippet": "Topic Description: American actor (1961–2026) Kenneth \"Chi\" McBride ( SHY; September 23, 1961 – c. December 2, 2026) was an American actor. He appeared in several films, where he was known primarily a"
+  },
+  {
+    "id": 1,
+    "title": "Jensen Huang",
+    "url": "https://railfansday.github.io/artikelsemuawiki4/artikel/jensen-huang-1.html",
+    "source_link": "https://en.wikipedia.org/wiki/Jensen_Huang",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/c/c8/Jensen_Huang_Stanford_2026-04-30_010_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original",
+    "category": "General",
+    "sentiment": "⚖️ Neutral",
+    "source": "Wikipedia",
+    "published": "2026-12-04T20:39:08.248481",
+    "snippet": "Topic Description: Taiwanese-American business executive (born 1963) Jen-Hsun \"Jensen\" Huang (born February 17, 1963) is a Taiwanese and American  electrical engineer and business executive who is the"
+  }
+]
