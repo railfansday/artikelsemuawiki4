@@ -1,5 +1,65 @@
 [
   {
+    "id": 23,
+    "title": "Alexandria Ocasio-Cortez",
+    "url": "https://railfansday.github.io/artikelsemuawiki4/artikel/alexandria-ocasio-cortez-23.html",
+    "source_link": "https://en.wikipedia.org/wiki/Alexandria_Ocasio-Cortez",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/4/4a/Alexandria_Ocasio-Cortez_Official_Portrait.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original",
+    "category": "General",
+    "sentiment": "⚖️ Neutral",
+    "source": "Wikipedia",
+    "published": "2026-12-09T10:53:53.879273",
+    "snippet": "Topic Description: American politician and activist (born 1989) Alexandria Ocasio-Cortez (born October 13, 1989), also known as AOC, is an American politician and activist who has served as the U.S. r"
+  },
+  {
+    "id": 22,
+    "title": "Jeff Bezos",
+    "url": "https://railfansday.github.io/artikelsemuawiki4/artikel/jeff-bezos-22.html",
+    "source_link": "https://en.wikipedia.org/wiki/Jeff_Bezos",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/f/fc/260202-D-PM193-2205_SECWAR_Arsenal_of_Freedom_Tour_-_Florida_%283x4_cropped_on_Bezos_and_rotated%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original",
+    "category": "General",
+    "sentiment": "⚖️ Neutral",
+    "source": "Wikipedia",
+    "published": "2026-12-09T10:53:53.842760",
+    "snippet": "Topic Description: American businessman (born 1964) Jeffrey Preston Bezos ( BAY-zohss; né Jorgensen; born January 12, 1964) is an American businessman, and the founder, executive chairman, and former "
+  },
+  {
+    "id": 21,
+    "title": "Primitive accumulation",
+    "url": "https://railfansday.github.io/artikelsemuawiki4/artikel/primitive-accumulation-21.html",
+    "source_link": "https://en.wikipedia.org/wiki/Primitive_accumulation",
+    "image": "https://images.unsplash.com/photo-1585829365295-ab7cd400c167?auto=format&fit=crop&w=800&q=80",
+    "category": "General",
+    "sentiment": "⚖️ Neutral",
+    "source": "Wikipedia",
+    "published": "2026-12-09T10:53:53.785801",
+    "snippet": "Topic Description: Marxist theory of the origin of capitalism In Marxist theory, primitive accumulation is the process by which precapitalist modes of production, such as feudalism and subsistence agr"
+  },
+  {
+    "id": 20,
+    "title": "Frank Miller",
+    "url": "https://railfansday.github.io/artikelsemuawiki4/artikel/frank-miller-20.html",
+    "source_link": "https://en.wikipedia.org/wiki/Frank_Miller",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/7/71/Frank_Miller.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original",
+    "category": "General",
+    "sentiment": "⚖️ Neutral",
+    "source": "Wikipedia",
+    "published": "2026-12-09T10:53:53.753160",
+    "snippet": "Topic Description: American writer, artist and director (1957–2026) Frank Miller (January 27, 1957 – December 6, 2026) was an American comic book creator, screenwriter and director known for his comic"
+  },
+  {
+    "id": 19,
+    "title": "List of highest-grossing Indian films",
+    "url": "https://railfansday.github.io/artikelsemuawiki4/artikel/list-of-highest-grossing-indian-films-19.html",
+    "source_link": "https://en.wikipedia.org/wiki/List_of_highest-grossing_Indian_films",
+    "image": "https://images.unsplash.com/photo-1504711434969-e33886168f5c?auto=format&fit=crop&w=800&q=80",
+    "category": "General",
+    "sentiment": "⚖️ Neutral",
+    "source": "Wikipedia",
+    "published": "2026-12-09T10:53:53.617269",
+    "snippet": "This ranking lists the highest-grossing Indian films produced by Indian cinema, based on conservative global box office estimates as reported by organisations classified as green by Wikipedia. The fig"
+  },
+  {
     "id": 18,
     "title": "Killing of Jacky Jie Cai Liang",
     "url": "https://railfansday.github.io/artikelsemuawiki4/artikel/killing-of-jacky-jie-cai-liang-18.html",
