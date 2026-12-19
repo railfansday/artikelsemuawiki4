@@ -1,5 +1,29 @@
 [
   {
+    "id": 33,
+    "title": "Luigi Mangione",
+    "url": "https://railfansday.github.io/artikelsemuawiki4/artikel/luigi-mangione-33.html",
+    "source_link": "https://en.wikipedia.org/wiki/Luigi_Mangione",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/f/f5/Suspect_in_Brian_Thompson_killing_at_hotel_01.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original",
+    "category": "General",
+    "sentiment": "⚖️ Neutral",
+    "source": "Wikipedia",
+    "published": "2026-12-19T17:00:54.763828",
+    "snippet": "Topic Description: American killer (born 1998) Luigi Nicholas Mangione (  MAN-jee-OH-nee; born May 6, 1998) is an American man who shot and killed Brian Thompson, the CEO of UnitedHealthcare, in 2024."
+  },
+  {
+    "id": 32,
+    "title": "XXX",
+    "url": "https://railfansday.github.io/artikelsemuawiki4/artikel/xxx-32.html",
+    "source_link": "https://en.wikipedia.org/wiki/XXX",
+    "image": "https://images.unsplash.com/photo-1504711434969-e33886168f5c?auto=format&fit=crop&w=800&q=80",
+    "category": "General",
+    "sentiment": "⚖️ Neutral",
+    "source": "Wikipedia",
+    "published": "2026-12-19T17:00:54.752817",
+    "snippet": "Topic Description: Topics referred to by the same term XXX may refer to: Arts and entertainment Film and television XXX (film series), American action film series XXX (2002 film), an action film starr"
+  },
+  {
     "id": 31,
     "title": "Avengers: Doomsday",
     "url": "https://railfansday.github.io/artikelsemuawiki4/artikel/avengers-doomsday-31.html",
